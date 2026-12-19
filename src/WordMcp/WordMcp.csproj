@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- 10.0.19041 才能用 Windows.Data.Pdf 把导出的 PDF 渲染成图片 -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>WordMcp</RootNamespace>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!--
+    Office PIA 随 Office 一起装在 GAC 里（Office 2013+ 都是 15.0.0.0）。
+    嵌入互操作类型后运行时不依赖这两个 DLL。路径不同时可用 -p:OfficePiaRoot=... 覆盖。
+  -->
+  <PropertyGroup>
+    <OfficePiaRoot Condition="'$(OfficePiaRoot)' == ''">$(SystemRoot)\assembly\GAC_MSIL</OfficePiaRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="office">
+      <HintPath>$(OfficePiaRoot)\office\15.0.0.0__71e9bce111e9429c\office.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word">
+      <HintPath>$(OfficePiaRoot)\Microsoft.Office.Interop.Word\15.0.0.0__71e9bce111e9429c\Microsoft.Office.Interop.Word.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
+    <PackageReference Include="ModelContextProtocol" Version="2.3.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- tools/ChartTemplates 生成：每种图表的 Word 原生 XML、样式和配色 -->
+    <EmbeddedResource Include="Resources\chart-templates.zip" LogicalName="chart-templates.zip" />
+  </ItemGroup>
+
+</Project>

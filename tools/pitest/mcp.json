@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "wordmcp": {
+      "command": "E:\\wordcom\\publish-test\\WordMcp.exe",
+      "exposure": "direct",
+      "description": "Control local Microsoft Word via COM to create, edit, format, inspect, and visually verify Word documents, tables, charts, and equations."
+    }
+  }
+}
